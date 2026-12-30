@@ -1,3 +1,6 @@
 <Solution>
-  <Project Path="Mon-hay-gia-tot/Mon-hay-gia-tot.csproj" />
+  <Project Path="Mon-hay-gia-tot.Application/Mon-hay-gia-tot.Application.csproj" Id="ac771009-8daf-43f2-b7c3-aea53711f837" />
+  <Project Path="Mon-hay-gia-tot.Domain/Mon-hay-gia-tot.Domain.csproj" Id="767e5800-4a34-4282-b16e-40f3d648bd58" />
+  <Project Path="Mon-hay-gia-tot.Infrastructure/Mon-hay-gia-tot.Infrastructure.csproj" Id="f7973eea-b8c4-40dc-9a1f-31895246e16c" />
+  <Project Path="Mon-hay-gia-tot/Mon-hay-gia-tot.Web.csproj" />
 </Solution>

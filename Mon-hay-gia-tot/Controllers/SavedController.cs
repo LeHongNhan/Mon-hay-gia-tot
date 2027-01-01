@@ -4,9 +4,11 @@ namespace Mon_hay_gia_tot.Controllers
 {
     public class SavedController : Controller
     {
+        [HttpGet("/mon-da-luu")]
         public IActionResult Index()
         {
-            return View();
+            ViewData["ActivePage"] = "saved";
+            return View(CatalogController.SampleProducts);
         }
     }
 }

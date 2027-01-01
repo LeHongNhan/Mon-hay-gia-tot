@@ -1,0 +1,50 @@
+@model CatalogViewModel
+@{
+    ViewData["Title"] = Model.Title;
+    var isAllActive = Model.ActiveCategory == "all"
+                      && string.IsNullOrEmpty(Model.ActiveBudget)
+                      && string.IsNullOrEmpty(Model.ActiveTheme)
+                      && string.IsNullOrEmpty(Model.ActiveCollection);
+}
+
+<section class="max-w-[1160px] mx-auto px-4 sm:px-6 pt-8">
+  <div class="text-xs text-[#7c857b] mb-2">
+    <a href="/" class="hover:text-[#e66f22]">Trang chủ</a> / <span>Sản phẩm</span>
+  </div>
+  <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+    <div>
+      <h1 class="font-display text-3xl sm:text-4xl font-bold text-[#27532c]">@Model.Title</h1>
+      <p class="text-sm text-[#5c685d] mt-1">Đang có @Model.Products.Count món để bạn xem qua.</p>
+    </div>
+    <select id="shop-sort" aria-label="Sắp xếp sản phẩm" class="surface-card rounded-xl px-3.5 py-2 text-xs font-semibold outline-none">
+      <option value="default" selected="@(Model.Sort == "default")">Sắp xếp: Mặc định</option>
+      <option value="asc" selected="@(Model.Sort == "asc")">Giá: Thấp đến cao</option>
+      <option value="desc" selected="@(Model.Sort == "desc")">Giá: Cao đến thấp</option>
+    </select>
+  </div>
+
+  <div class="flex flex-wrap gap-2 mb-6">
+    <a href="/san-pham" class="btn-pill-outline @(isAllActive ? "!border-[#e66f22] !text-[#e66f22]" : "")">Tất cả</a>
+    @foreach (var c in Model.Categories)
+    {
+      <a href="/danh-muc/@c.Slug" class="btn-pill-outline @(Model.ActiveCategory.Equals(c.Slug, StringComparison.OrdinalIgnoreCase) ? "!border-[#e66f22] !text-[#e66f22]" : "")">@c.Name</a>
+    }
+  </div>
+
+  <div id="shop-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    @if (Model.Products.Count > 0)
+    {
+      foreach (var product in Model.Products)
+      {
+        <partial name="_ProductCard" model="product" />
+      }
+    }
+    else
+    {
+      <div class="col-span-full surface-card rounded-2xl p-10 text-center">
+        <p class="font-bold text-base">Tiệm chưa thấy món nào hợp với lựa chọn này.</p>
+        <a href="/san-pham" class="btn-orange inline-block mt-4 px-5 py-2.5 rounded-xl text-xs font-bold">Xem toàn bộ tiệm</a>
+      </div>
+    }
+  </div>
+</section>

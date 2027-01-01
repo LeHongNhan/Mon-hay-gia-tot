@@ -7,9 +7,4 @@
     <RootNamespace>Mon_hay_gia_tot</RootNamespace>
   </PropertyGroup>
 
-  <ItemGroup>
-    <Folder Include="Models\" />
-    <Folder Include="wwwroot\assets\icons\" />
-  </ItemGroup>
-
 </Project>

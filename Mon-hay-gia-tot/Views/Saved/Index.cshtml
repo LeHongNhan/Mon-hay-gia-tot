@@ -1,0 +1,54 @@
+@model IReadOnlyList<ProductViewModel>
+@{
+    ViewData["Title"] = "Món đã lưu";
+}
+
+<section class="max-w-[1160px] mx-auto px-4 sm:px-6 pt-8">
+  <div class="text-xs text-[#7c857b] mb-2">
+    <a href="/" class="hover:text-[#e66f22]">Trang chủ</a> / <span>Món đã lưu</span>
+  </div>
+  <h1 class="font-display text-3xl font-bold text-[#27532c] mb-2">Món bạn đã lưu</h1>
+  <p class="text-sm text-[#5c685d] mb-6">Ghim lại đây để lúc cần bấm qua Shopee mua cho tiện.</p>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <div class="lg:col-span-8 surface-card rounded-3xl p-5" data-saved-list>
+      @foreach (var p in Model)
+      {
+        <div class="hidden flex flex-wrap sm:flex-nowrap items-center justify-between gap-4 py-4 border-b border-[#ebe3d3] last:border-b-0" data-saved-item="@p.Id" data-price="@p.Price">
+          <div class="flex items-center gap-3.5">
+            <img src="@p.Image" alt="@p.Name" class="w-16 h-16 rounded-xl bg-[#faf6ee] object-contain p-1.5 img-cutout">
+            <div>
+              <a href="/san-pham/@p.Id" class="text-sm font-bold hover:text-[#e66f22]">@p.Name</a>
+              <p class="text-sm font-extrabold text-[#d9481e] mt-0.5">@p.FormattedPrice</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <a href="/go/@p.Id" target="_blank" rel="noopener noreferrer" class="btn-orange inline-flex items-center gap-1 px-3.5 py-2 rounded-xl text-xs font-bold">
+              <span>Qua Shopee xem</span>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M7 13 15 5M9 5h6v6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
+            <button type="button" data-remove-saved="@p.Id" class="btn-shopee px-3 py-2 rounded-xl text-xs font-semibold">Bỏ lưu</button>
+          </div>
+        </div>
+      }
+
+      <div data-saved-empty class="py-10 text-center">
+        <p class="text-sm font-semibold mb-4">Chưa có món nào ở đây hết.</p>
+        <a href="/san-pham" class="btn-orange inline-block px-5 py-2.5 rounded-xl text-xs font-bold">Dạo tiệm một vòng</a>
+      </div>
+    </div>
+
+    <aside class="lg:col-span-4 surface-card rounded-3xl p-5 space-y-3">
+      <h2 class="text-base font-extrabold">Nhẩm nhẹ túi tiền</h2>
+      <div class="flex justify-between text-xs">
+        <span>Số món đang lưu</span>
+        <strong data-saved-summary-count>0 món</strong>
+      </div>
+      <div class="flex justify-between text-sm font-extrabold border-t border-[#ebe3d3] pt-3">
+        <span>Tổng cộng khoảng</span>
+        <span class="text-[#d9481e]" data-saved-total>0đ</span>
+      </div>
+      <button type="button" id="clear-saved-btn" class="hidden btn-shopee w-full py-2.5 rounded-xl text-xs font-semibold mt-2">Bỏ hết danh sách</button>
+    </aside>
+  </div>
+</section>

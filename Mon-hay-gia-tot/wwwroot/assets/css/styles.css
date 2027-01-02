@@ -204,21 +204,29 @@ body {
   background: linear-gradient(135deg, #fbe8eb 0%, #fae0e5 100%);
   border-color: #f4cfd6;
 }
+.budget-50k h3 { color: #9e3343; }
+.budget-50k p { color: #6e5256; }
 
 .budget-100k {
   background: linear-gradient(135deg, #e8f4ea 0%, #ddf0e2 100%);
   border-color: #cae4d1;
 }
+.budget-100k h3 { color: #27532c; }
+.budget-100k p { color: #4f6753; }
 
 .budget-200k {
   background: linear-gradient(135deg, #e4f0fb 0%, #d9e9f9 100%);
   border-color: #c6dff6;
 }
+.budget-200k h3 { color: #285a8c; }
+.budget-200k p { color: #4f6478; }
 
 .budget-500k {
   background: linear-gradient(135deg, #eee8fb 0%, #e4dbf8 100%);
   border-color: var(--border-lavender);
 }
+.budget-500k h3 { color: #573c8e; }
+.budget-500k p { color: #615578; }
 
 .theme-card,
 .product-card,
@@ -240,21 +248,29 @@ body {
   background: linear-gradient(135deg, #e7f3e4 0%, #dcf0d8 100%);
   border: 1px solid #cce3c8;
 }
+.collection-mint h3 { color: #253b27; }
+.collection-mint span { color: #476149; }
 
 .collection-pink {
   background: linear-gradient(135deg, #fbe8eb 0%, #f9dde2 100%);
   border: 1px solid #f4cdd4;
 }
+.collection-pink h3 { color: #7c2937; }
+.collection-pink span { color: #8c4b56; }
 
 .collection-sky {
   background: linear-gradient(135deg, #e3effb 0%, #d8e9fa 100%);
   border: 1px solid #c5def7;
 }
+.collection-sky h3 { color: #285a8c; }
+.collection-sky span { color: #4f6f8f; }
 
 .collection-lavender {
   background: linear-gradient(135deg, #eee8fb 0%, #e4dbf8 100%);
   border: 1px solid var(--border-lavender);
 }
+.collection-lavender h3 { color: #573c8e; }
+.collection-lavender span { color: #6c5b8c; }
 
 [data-theme="dark"] .budget-50k,
 [data-theme="dark"] .budget-100k,

@@ -1,14 +1,18 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Mon_hay_gia_tot.Application.Interfaces;
+using Mon_hay_gia_tot.Models;
 
-namespace Mon_hay_gia_tot.Controllers
+namespace Mon_hay_gia_tot.Controllers;
+
+public class SavedController(ICatalogService catalogService) : Controller
 {
-    public class SavedController : Controller
+    [HttpGet("/mon-da-luu")]
+    public async Task<IActionResult> Index(CancellationToken cancellationToken)
     {
-        [HttpGet("/mon-da-luu")]
-        public IActionResult Index()
-        {
-            ViewData["ActivePage"] = "saved";
-            return View(CatalogController.SampleProducts);
-        }
+        var products = await catalogService.LayTatCaSanPhamHienThiAsync(cancellationToken);
+        var model = products.Select(p => p.ToViewModel()).ToList();
+
+        ViewData["ActivePage"] = "saved";
+        return View(model);
     }
 }

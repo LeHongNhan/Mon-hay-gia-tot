@@ -77,37 +77,16 @@
   </div>
 
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-    <a href="/ngan-sach/50k" class="budget-card budget-50k rounded-2xl p-4 flex items-center justify-between gap-3 h-32">
-      <div>
-        <h3 class="text-lg font-extrabold text-[#9e3343]">Dưới 50K</h3>
-        <p class="text-xs text-[#6e5256] mt-0.5">Nhỏ xinh, dễ thương</p>
-      </div>
-      <img src="/assets/images/prod-bunny.png" alt="Món dưới 50K" class="w-24 h-24 object-contain img-cutout shrink-0">
-    </a>
-
-    <a href="/ngan-sach/100k" class="budget-card budget-100k rounded-2xl p-4 flex items-center justify-between gap-3 h-32">
-      <div>
-        <h3 class="text-lg font-extrabold text-[#27532c]">Dưới 100K</h3>
-        <p class="text-xs text-[#4f6753] mt-0.5">Dùng hằng ngày tiện lắm</p>
-      </div>
-      <img src="/assets/images/prod-tumbler.png" alt="Món dưới 100K" class="w-24 h-24 object-contain img-cutout shrink-0">
-    </a>
-
-    <a href="/ngan-sach/200k" class="budget-card budget-200k rounded-2xl p-4 flex items-center justify-between gap-3 h-32">
-      <div>
-        <h3 class="text-lg font-extrabold text-[#285a8c]">Dưới 200K</h3>
-        <p class="text-xs text-[#4f6478] mt-0.5">Nhiều món hay ho</p>
-      </div>
-      <img src="/assets/images/prod-fan.png" alt="Món dưới 200K" class="w-24 h-24 object-contain img-cutout shrink-0">
-    </a>
-
-    <a href="/ngan-sach/500k" class="budget-card budget-500k rounded-2xl p-4 flex items-center justify-between gap-3 h-32">
-      <div>
-        <h3 class="text-lg font-extrabold text-[#573c8e]">Dưới 500K</h3>
-        <p class="text-xs text-[#615578] mt-0.5">Xài bền, đáng tiền</p>
-      </div>
-      <img src="/assets/images/prod-headphones.png" alt="Món dưới 500K" class="w-24 h-24 object-contain img-cutout shrink-0">
-    </a>
+    @foreach (var budget in Model.Budgets)
+    {
+      <a href="/ngan-sach/@budget.Slug" class="budget-card @budget.CardClass rounded-2xl p-4 flex items-center justify-between gap-3 h-32">
+        <div>
+          <h3 class="text-lg font-extrabold">@budget.Title</h3>
+          <p class="text-xs mt-0.5">@budget.Subtitle</p>
+        </div>
+        <img src="@budget.Image" alt="Món @budget.Title.ToLowerInvariant()" class="w-24 h-24 object-contain img-cutout shrink-0">
+      </a>
+    }
   </div>
 </section>
 
@@ -118,49 +97,19 @@
   </div>
 
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-    <a href="/goc-nha/goc-lam-viec" class="theme-card rounded-2xl overflow-hidden flex flex-col">
-      <img src="/assets/images/theme-desk.png" alt="Góc làm việc dễ chịu" class="w-full h-40 object-cover">
-      <div class="p-4 flex items-end justify-between gap-2">
-        <div>
-          <h3 class="text-sm font-extrabold">Góc làm việc dễ chịu</h3>
-          <p class="text-xs text-[#7c857b] mt-0.5">Ngồi làm cho đỡ ngán</p>
+    @foreach (var theme in Model.Themes)
+    {
+      <a href="/goc-nha/@theme.Slug" class="theme-card rounded-2xl overflow-hidden flex flex-col">
+        <img src="@theme.Image" alt="@theme.Name" class="w-full h-40 object-cover">
+        <div class="p-4 flex items-end justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-extrabold">@theme.Name</h3>
+            <p class="text-xs text-[#7c857b] mt-0.5">@theme.Subtitle</p>
+          </div>
+          <svg class="w-4 h-4 text-[#5c685d] shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </div>
-        <svg class="w-4 h-4 text-[#5c685d] shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-      </div>
-    </a>
-
-    <a href="/goc-nha/phong-tro" class="theme-card rounded-2xl overflow-hidden flex flex-col">
-      <img src="/assets/images/theme-room.png" alt="Phòng trọ có gu" class="w-full h-40 object-cover">
-      <div class="p-4 flex items-end justify-between gap-2">
-        <div>
-          <h3 class="text-sm font-extrabold">Phòng trọ có gu</h3>
-          <p class="text-xs text-[#7c857b] mt-0.5">Nhỏ nhưng vẫn gọn đẹp</p>
-        </div>
-        <svg class="w-4 h-4 text-[#5c685d] shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-      </div>
-    </a>
-
-    <a href="/goc-nha/mon-doc-dao" class="theme-card rounded-2xl overflow-hidden flex flex-col">
-      <img src="/assets/images/theme-lamp.png" alt="Món gì mà hay vậy?" class="w-full h-40 object-cover">
-      <div class="p-4 flex items-end justify-between gap-2">
-        <div>
-          <h3 class="text-sm font-extrabold">Món gì mà hay vậy?</h3>
-          <p class="text-xs text-[#7c857b] mt-0.5">Lạ lạ, vui mắt</p>
-        </div>
-        <svg class="w-4 h-4 text-[#5c685d] shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-      </div>
-    </a>
-
-    <a href="/goc-nha/qua-tang" class="theme-card rounded-2xl overflow-hidden flex flex-col">
-      <img src="/assets/images/theme-gift.png" alt="Quà tặng dưới 200K" class="w-full h-40 object-cover">
-      <div class="p-4 flex items-end justify-between gap-2">
-        <div>
-          <h3 class="text-sm font-extrabold">Quà tặng dưới 200K</h3>
-          <p class="text-xs text-[#7c857b] mt-0.5">Nhỏ gọn, dễ tặng</p>
-        </div>
-        <svg class="w-4 h-4 text-[#5c685d] shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-      </div>
-    </a>
+      </a>
+    }
   </div>
 </section>
 
@@ -205,43 +154,24 @@
   </div>
 
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-    <a href="/bo-suu-tap/mon-la" class="budget-card collection-mint rounded-2xl p-4 flex items-center justify-between gap-2 h-32">
-      <div>
-        <h3 class="text-base font-extrabold leading-snug text-[#253b27]">Món lạ<br>trong tiệm</h3>
-        <span class="inline-flex items-center gap-1 text-xs font-semibold text-[#476149] mt-1.5">
-          Xem thử nha
-          <svg class="w-3 h-3" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-        </span>
-      </div>
-      <img src="/assets/images/col-weird.png" alt="Món lạ trong tiệm" class="w-20 h-20 object-contain img-cutout shrink-0">
-    </a>
-
-    <a href="/bo-suu-tap/yeu-thich" class="budget-card collection-pink rounded-2xl p-4 flex items-center justify-between gap-2 h-32">
-      <div>
-        <h3 class="text-base font-extrabold leading-snug text-[#7c2937]">Khách ghé tiệm<br>thích</h3>
-        <span class="inline-flex items-center gap-1 text-xs font-semibold text-[#8c4b56] mt-1.5">
-          Món nhiều người hỏi
-          <svg class="w-3 h-3" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-        </span>
-      </div>
-      <img src="/assets/images/col-hot.png" alt="Khách ghé tiệm thích" class="w-20 h-20 object-contain img-cutout shrink-0">
-    </a>
-
-    <a href="/bo-suu-tap/moi-len-ke" class="budget-card collection-sky rounded-2xl p-4 flex items-center justify-between gap-2 h-32">
-      <div>
-        <h3 class="text-base font-extrabold leading-snug text-[#285a8c]">Mới lên kệ</h3>
-        <span class="inline-flex items-center gap-1 text-xs font-semibold text-[#4f6f8f] mt-1.5">
-          Mới tinh luôn
-          <svg class="w-3 h-3" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-        </span>
-      </div>
-      <img src="/assets/images/col-new.png" alt="Mới lên kệ" class="w-20 h-20 object-contain img-cutout shrink-0">
-    </a>
+    @foreach (var col in Model.Collections)
+    {
+      <a href="/bo-suu-tap/@col.Slug" class="budget-card @col.CardClass rounded-2xl p-4 flex items-center justify-between gap-2 h-32">
+        <div>
+          <h3 class="text-base font-extrabold leading-snug max-w-[130px]">@col.Name</h3>
+          <span class="inline-flex items-center gap-1 text-xs font-semibold mt-1.5">
+            @col.Subtitle
+            <svg class="w-3 h-3" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </span>
+        </div>
+        <img src="@col.Image" alt="@col.Name" class="w-20 h-20 object-contain img-cutout shrink-0">
+      </a>
+    }
 
     <a href="/trac-nghiem" class="budget-card collection-lavender rounded-2xl p-4 flex items-center justify-between gap-2 h-32">
       <div>
-        <h3 class="text-base font-extrabold leading-snug text-[#573c8e]">Tiệm chọn hộ</h3>
-        <span class="inline-flex items-center gap-1 text-xs font-semibold text-[#6c5b8c] mt-1.5">
+        <h3 class="text-base font-extrabold leading-snug">Tiệm chọn hộ</h3>
+        <span class="inline-flex items-center gap-1 text-xs font-semibold mt-1.5">
           Chọn nhanh theo ý bạn
           <svg class="w-3 h-3" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </span>

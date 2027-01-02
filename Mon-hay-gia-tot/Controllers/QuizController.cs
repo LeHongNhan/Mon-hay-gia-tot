@@ -1,45 +1,33 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Mon_hay_gia_tot.Application.Interfaces;
 using Mon_hay_gia_tot.Models;
 
-namespace Mon_hay_gia_tot.Controllers
+namespace Mon_hay_gia_tot.Controllers;
+
+public class QuizController(IQuizService quizService) : Controller
 {
-    public class QuizController : Controller
+    [HttpGet("/trac-nghiem")]
+    public async Task<IActionResult> Index(
+        [FromQuery] QuizQueryModel query,
+        CancellationToken cancellationToken)
     {
-        [HttpGet("/trac-nghiem")]
-        public IActionResult Index(string? theme = null, int? maxPrice = null)
+        var isValid = ModelState.IsValid;
+        var theme = isValid ? query.Theme : null;
+        var maxPrice = isValid ? query.MaxPrice : null;
+
+        var result = await quizService.LayTrangTracNghiemAsync(theme, maxPrice, cancellationToken);
+
+        var model = new QuizViewModel
         {
-            var hasSubmitted = !string.IsNullOrWhiteSpace(theme) && maxPrice.HasValue;
-            var selectedTheme = string.IsNullOrWhiteSpace(theme) ? "goc-lam-viec" : theme.Trim();
-            var selectedMaxPrice = maxPrice ?? 200000;
+            Themes = result.ChuDes.Select(t => t.ToViewModel()).ToList(),
+            Budgets = result.MucGias.Select(m => m.ToViewModel()).ToList(),
+            SelectedTheme = result.ChuDeDangChon,
+            SelectedMaxPrice = result.GiaToiDaDangChon,
+            HasSubmitted = isValid && result.DaGui,
+            Results = result.KetQuas.Select(p => p.ToViewModel()).ToList()
+        };
 
-            IReadOnlyList<ProductViewModel> results = [];
-            if (hasSubmitted)
-            {
-                var matches = CatalogController.SampleProducts
-                    .Where(p => p.Theme.Equals(selectedTheme, StringComparison.OrdinalIgnoreCase) && p.Price <= selectedMaxPrice)
-                    .ToList();
-
-                if (matches.Count == 0)
-                {
-                    matches = CatalogController.SampleProducts
-                        .Where(p => p.Price <= selectedMaxPrice)
-                        .Take(2)
-                        .ToList();
-                }
-
-                results = matches;
-            }
-
-            var model = new QuizViewModel
-            {
-                SelectedTheme = selectedTheme,
-                SelectedMaxPrice = selectedMaxPrice,
-                HasSubmitted = hasSubmitted,
-                Results = results
-            };
-
-            ViewData["ActivePage"] = "quiz";
-            return View(model);
-        }
+        ViewData["ActivePage"] = "quiz";
+        return View(model);
     }
 }

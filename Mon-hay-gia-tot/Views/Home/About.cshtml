@@ -1,3 +1,4 @@
+@model AboutViewModel
 @{
     ViewData["Title"] = "Về chúng tôi";
 }
@@ -9,22 +10,30 @@
     </div>
     <h1 class="font-display text-3xl sm:text-4xl font-bold text-[#27532c]">Tiệm tạp hóa nhỏ trên mạng</h1>
     <p class="text-sm text-[#5c685d] mt-2 max-w-2xl leading-relaxed">
-      Món Hay Giá Tốt gom lại những món đồ gia dụng, ăn vặt, đồ bếp và quà tặng nhỏ xinh với mức giá dễ chịu để bạn tìm nhanh thứ mình cần.
+      @Model.Description
     </p>
   </div>
 
   <div id="lien-he" class="surface-card rounded-3xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-6">
     <div id="ket-noi" class="space-y-2 text-sm">
       <h2 class="text-lg font-extrabold">Liên hệ với tiệm</h2>
-      <p class="text-[#5c685d]">Email: hello@monhaygiatot.vn</p>
-      <p class="text-[#5c685d]">Giờ phản hồi: 8:30 đến 21:00 mỗi ngày</p>
-      <p class="text-[#5c685d]">Quận Bình Thạnh, TP. Hồ Chí Minh</p>
+      <p class="text-[#5c685d]">Email: @Model.Email</p>
+      <p class="text-[#5c685d]">Giờ phản hồi: @Model.ResponseHours</p>
+      <p class="text-[#5c685d]">@Model.Address</p>
     </div>
-    <form action="/lien-he" method="post" class="space-y-3">
-      @Html.AntiForgeryToken()
-      <input type="text" name="Name" required placeholder="Tên của bạn" class="w-full surface-card rounded-xl px-3.5 py-2.5 text-sm outline-none">
-      <input type="email" name="Email" required placeholder="Email liên hệ" class="w-full surface-card rounded-xl px-3.5 py-2.5 text-sm outline-none">
-      <textarea name="Message" rows="3" required placeholder="Lời nhắn gửi tiệm..." class="w-full surface-card rounded-xl px-3.5 py-2.5 text-sm outline-none"></textarea>
+    <form asp-controller="Home" asp-action="Contact" method="post" class="space-y-3" novalidate>
+      <div>
+        <input asp-for="ContactForm.Name" placeholder="Tên của bạn" class="w-full surface-card rounded-xl px-3.5 py-2.5 text-sm outline-none">
+        <span asp-validation-for="ContactForm.Name" class="block text-xs text-[#d9481e] mt-1"></span>
+      </div>
+      <div>
+        <input asp-for="ContactForm.Email" placeholder="Email liên hệ" class="w-full surface-card rounded-xl px-3.5 py-2.5 text-sm outline-none">
+        <span asp-validation-for="ContactForm.Email" class="block text-xs text-[#d9481e] mt-1"></span>
+      </div>
+      <div>
+        <textarea asp-for="ContactForm.Message" rows="3" placeholder="Lời nhắn gửi tiệm..." class="w-full surface-card rounded-xl px-3.5 py-2.5 text-sm outline-none"></textarea>
+        <span asp-validation-for="ContactForm.Message" class="block text-xs text-[#d9481e] mt-1"></span>
+      </div>
       <button type="submit" class="btn-orange px-5 py-2.5 rounded-xl text-xs font-bold">Gửi lời nhắn</button>
     </form>
   </div>

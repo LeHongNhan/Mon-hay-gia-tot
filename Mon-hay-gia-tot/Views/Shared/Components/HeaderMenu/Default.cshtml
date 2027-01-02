@@ -1,0 +1,86 @@
+@model HeaderMenuViewModel
+
+<header class="site-header sticky top-0 z-40">
+  <div class="max-w-[1160px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <a href="/" class="flex items-center gap-2.5 shrink-0">
+      <svg class="w-10 h-10" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <rect x="3" y="5" width="34" height="30" rx="10" fill="#FFF1D6" />
+        <path d="M9 12h4l3 13h13l3-9H15" stroke="#E66F22" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="18" cy="29" r="2.2" fill="#27532C" />
+        <circle cx="28" cy="29" r="2.2" fill="#27532C" />
+        <path d="M22 9l2.5 3.5L28 10" stroke="#F6C945" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span class="leading-tight">
+        <span class="block font-display text-lg font-bold text-[#27532c]">Món Hay</span>
+        <span class="block font-display text-sm font-bold text-[#e66f22] -mt-1">Giá Tốt</span>
+      </span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-1.5 lg:gap-2" aria-label="Điều hướng chính">
+      <a href="/" class="nav-pill @(Model.ActivePage == "home" ? "is-active" : "")">
+        <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.7 2.3a1 1 0 0 0-1.4 0l-6.5 6A1 1 0 0 0 3.5 10H5v6a1 1 0 0 0 1 1h3v-4h2v4h3a1 1 0 0 0 1-1v-6h1.5a1 1 0 0 0 .7-1.7l-6.5-6Z" /></svg>
+        <span>Trang chủ</span>
+      </a>
+      <a href="/bai-viet" class="nav-pill @(Model.ActivePage == "posts" ? "is-active" : "")">
+        <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3" width="12" height="14" rx="2" /><path d="M7 7h6M7 10.5h6M7 14h4" stroke-linecap="round" /></svg>
+        <span>Bài viết</span>
+      </a>
+      <div class="relative nav-dropdown">
+        <a href="/danh-muc" class="nav-pill @(Model.ActivePage == "category" || Model.ActivePage == "shop" ? "is-active" : "")">
+          <span>Danh mục</span>
+          <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 8 4 4 4-4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </a>
+        <div class="dropdown-panel absolute left-0 top-full pt-2 w-52">
+          <div class="surface-card rounded-2xl p-2 grid gap-1">
+            @foreach (var cat in Model.Categories)
+            {
+              <a href="/danh-muc/@cat.Slug" class="px-3 py-2 rounded-xl text-sm font-medium hover:bg-[#f4e8d2] transition">@cat.Name</a>
+            }
+            <a href="/san-pham" class="px-3 py-2 rounded-xl text-sm font-bold text-[#e66f22] border-t border-[#ebe3d3] mt-1 pt-2">Xem tất cả món</a>
+          </div>
+        </div>
+      </div>
+      <a href="/trac-nghiem" class="nav-pill @(Model.ActivePage == "quiz" ? "is-active" : "")">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#F6C945" stroke="#E0A822" stroke-width="1.4" aria-hidden="true"><path d="m12 2.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.5Z" /></svg>
+        <span>Trắc nghiệm</span>
+      </a>
+    </nav>
+
+    <div class="flex items-center gap-2.5">
+      <form action="/san-pham" method="get" class="hidden sm:flex items-center bg-white border border-[#e6decb] rounded-full pl-3 pr-1.5 py-1 w-36 lg:w-52 focus-within:border-[#e66f22] transition">
+        <input type="search" name="q" value="@Model.SearchQuery" maxlength="150" placeholder="Tìm món hay..." class="w-full bg-transparent text-sm text-[#253b27] placeholder-[#8e958b] outline-none">
+        <button type="submit" aria-label="Tìm kiếm" class="p-1.5 rounded-full text-[#5c685d] hover:text-[#e66f22]">
+          <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="9" r="5.5" /><path d="m13.5 13.5 3.5 3.5" stroke-linecap="round" /></svg>
+        </button>
+      </form>
+
+      <button type="button" id="theme-toggle" aria-label="Đổi giao diện sáng tối" class="w-9 h-9 rounded-full border border-[#e6decb] bg-white/80 flex items-center justify-center text-[#5c685d] hover:border-[#e66f22] hover:text-[#e66f22] transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke-linecap="round" /></svg>
+      </button>
+
+      <a href="/mon-da-luu" aria-label="Món đã lưu" title="Món đã lưu" class="relative w-9 h-9 rounded-full border border-[#e6decb] bg-white/80 flex items-center justify-center text-[#27532c] hover:border-[#e66f22] transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V20l-6-4-6 4V4.5Z" stroke-linejoin="round" /></svg>
+        <span data-saved-count class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#e66f22] text-white text-[10px] font-bold flex items-center justify-center">0</span>
+      </a>
+
+      <button type="button" id="mobile-nav-btn" aria-label="Mở menu" class="md:hidden w-9 h-9 rounded-full border border-[#e6decb] bg-white/80 flex items-center justify-center">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" /></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-nav" class="hidden md:hidden border-t border-[#ebe3d3] px-4 py-3 space-y-2 bg-[#fbf8f2]">
+    <form action="/san-pham" method="get" class="flex items-center bg-white border border-[#e6decb] rounded-full pl-3.5 pr-1.5 py-1">
+      <input type="search" name="q" value="@Model.SearchQuery" maxlength="150" placeholder="Tìm món hay..." class="w-full bg-transparent text-sm outline-none">
+      <button type="submit" aria-label="Tìm kiếm" class="p-1.5 text-[#5c685d]">
+        <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="9" r="5.5" /><path d="m13.5 13.5 3.5 3.5" stroke-linecap="round" /></svg>
+      </button>
+    </form>
+    <div class="grid grid-cols-2 gap-2 pt-1">
+      <a href="/" class="nav-pill @(Model.ActivePage == "home" ? "is-active" : "")">Trang chủ</a>
+      <a href="/bai-viet" class="nav-pill @(Model.ActivePage == "posts" ? "is-active" : "")">Bài viết</a>
+      <a href="/danh-muc" class="nav-pill @(Model.ActivePage == "category" || Model.ActivePage == "shop" ? "is-active" : "")">Danh mục</a>
+      <a href="/trac-nghiem" class="nav-pill @(Model.ActivePage == "quiz" ? "is-active" : "")">Trắc nghiệm</a>
+    </div>
+  </div>
+</header>

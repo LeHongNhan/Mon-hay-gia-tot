@@ -1,21 +1,34 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Mon_hay_gia_tot.Application.DTOs;
+using Mon_hay_gia_tot.Application.Interfaces;
 
-namespace Mon_hay_gia_tot.Controllers
+namespace Mon_hay_gia_tot.Controllers;
+
+public class GoController(IClickTrackingService clickTrackingService) : Controller
 {
-    public class GoController : Controller
+    [HttpGet("/go/{slug}")]
+    public async Task<IActionResult> Index(
+        string slug,
+        [FromQuery] string? source,
+        [FromQuery] string? position,
+        CancellationToken cancellationToken)
     {
-        [HttpGet("/go/{slug}")]
-        public IActionResult Index(string slug)
-        {
-            var product = CatalogController.SampleProducts
-                .FirstOrDefault(p => p.Id.Equals(slug, StringComparison.OrdinalIgnoreCase));
+        var thongTin = new ThongTinLienKetClickDto(
+            TrangNguon: source,
+            ViTriNutBam: position,
+            NguonTruyCap: "Website",
+            DuongDanTruocKhiBam: Request.Headers.Referer.ToString(),
+            DiaChiIp: HttpContext.Connection.RemoteIpAddress?.ToString(),
+            TrinhDuyet: Request.Headers.UserAgent.ToString());
 
-            if (product is null || string.IsNullOrWhiteSpace(product.ShopeeUrl))
-            {
-                return NotFound();
-            }
+        var targetUrl = await clickTrackingService.GhiLuotBamVaLayLienKetAsync(
+            slug,
+            thongTin,
+            cancellationToken);
 
-            return Redirect(product.ShopeeUrl);
-        }
+        if (string.IsNullOrWhiteSpace(targetUrl))
+            return NotFound();
+
+        return Redirect(targetUrl);
     }
 }
